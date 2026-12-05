@@ -1,0 +1,10 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question / help
+    # Requires Discussions to be enabled in repo settings; otherwise point to your docs or chat.
+    url: https://github.com/OWNER/REPO/discussions
+    about: Ask usage questions in Discussions rather than opening an issue.
+  - name: Report a security vulnerability
+    # Requires "Private vulnerability reporting" in repo settings; otherwise link SECURITY.md instead.
+    url: https://github.com/OWNER/REPO/security/advisories/new
+    about: Please report vulnerabilities privately — see SECURITY.md.

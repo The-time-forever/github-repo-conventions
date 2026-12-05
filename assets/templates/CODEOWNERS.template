@@ -1,0 +1,5 @@
+# Last matching pattern wins: general rules first, specific rules after.
+# Add a specific rule only when its owner differs from the default.
+*            @OWNER/maintainers
+/docs/       @OWNER/docs-team
+/.github/    @OWNER/infra
