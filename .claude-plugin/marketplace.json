@@ -1,0 +1,14 @@
+{
+  "name": "the-time-forever",
+  "description": "Agent skills for maintaining GitHub repositories.",
+  "owner": {
+    "name": "The-time-forever"
+  },
+  "plugins": [
+    {
+      "name": "github-repo-conventions",
+      "source": "./",
+      "description": "Write, organize, and audit GitHub repository documentation and collaboration files."
+    }
+  ]
+}

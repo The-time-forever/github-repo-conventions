@@ -1,0 +1,11 @@
+{
+  "name": "github-repo-conventions",
+  "version": "0.1.0",
+  "description": "Write, organize, and audit GitHub repository documentation and collaboration files.",
+  "author": {
+    "name": "The-time-forever"
+  },
+  "repository": "https://github.com/The-time-forever/github-repo-conventions",
+  "license": "MIT",
+  "skills": "./skills/"
+}

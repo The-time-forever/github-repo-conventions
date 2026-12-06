@@ -6,9 +6,11 @@ description: Design, write, review, or audit the documentation and metadata layo
 # GitHub Repo Conventions
 
 Help the user give a repository a clear "front door" for three audiences at once: **people who want to use it** (README), **people who want to contribute** (CONTRIBUTING + templates + community files), and **coding agents that work inside it** (AGENTS.md).
+
 ## Core principles
 
-1. **One audience per file.** README = humans who evaluate and use the project. CONTRIBUTING = humans who change it. AGENTS.md = agents (and humans who want precise build/test detail) that change it. Never duplicate content across them — link instead.2. **Write only what cannot be inferred.** This matters most for AGENTS.md: leave out directory trees, codebase overviews, and generic advice. Test each line: "Would removing this cause a concrete mistake?" If not, cut it.
+1. **One audience per file.** README = humans who evaluate and use the project. CONTRIBUTING = humans who change it. AGENTS.md = agents (and humans who want precise build/test detail) that change it. Never duplicate content across them — link instead.
+2. **Write only what cannot be inferred.** This matters most for AGENTS.md: leave out directory trees, codebase overviews, and generic advice. Test each line: "Would removing this cause a concrete mistake?" If not, cut it.
 3. **Executable beats descriptive.** Exact commands with flags (`pytest -x -q tests/unit`), one real code snippet instead of three paragraphs of style description, concrete file paths.
 4. **Progressive disclosure.** Keep entry files short; push detail into `docs/` and link to it with a one-line description of when to read it.
 5. **Reflect reality.** Don't document rules nobody enforces, badges that aren't true, or commands you haven't run. Verify commands before writing them down whenever the repo is available.
@@ -36,7 +38,7 @@ Org-wide defaults: a public repository named `.github` can hold default communit
 Files without a template here: LICENSE (help the user choose via choosealicense.com), CODE_OF_CONDUCT (use the Contributor Covenant text verbatim), CHANGELOG, `CITATION.cff`, SUPPORT, FUNDING. Their guidance is in `references/community-files.md`.
 
 ### Step 3 — Read the matching reference, then draft
-Read only what the task needs:
+Resolve bundled references, templates, and scripts relative to this `SKILL.md`. Read only what the task needs:
 - README → `references/readme.md`, start from `assets/templates/README.template.md`
 - AGENTS.md / CLAUDE.md → `references/agents-md.md`, start from `assets/templates/AGENTS.template.md`
 - CONTRIBUTING, CoC, SECURITY, SUPPORT, CODEOWNERS → `references/community-files.md`, templates in `assets/templates/`
@@ -45,7 +47,7 @@ Read only what the task needs:
 Fill templates with real facts from the repo. Delete every section that would only contain placeholders — an empty or generic section is worse than none. Never leave `TODO` markers silently; if a fact is unknown (security contact, license holder), say so in your reply and mark it clearly in the file.
 
 ### Step 4 — Audit (for existing repos, or as a final check)
-Run `python scripts/audit_repo.py <repo-path> --profile solo|research|oss|team` (use `py` or `python3` if `python` is not on PATH; pick the profile from Step 2, default is `oss`). Missing required files are WARN, missing recommended files are INFO. It reports missing files, README/AGENTS.md size problems, AGENTS.md references to paths that don't exist, issue-form pitfalls, and leftover placeholders. Treat output as hints, not verdicts; explain which findings matter for this repo.
+Run `python "<skill-dir>/scripts/audit_repo.py" "<repo-path>" --profile <profile>`, where `<skill-dir>` is the directory containing this `SKILL.md` and `<repo-path>` is the target repository. Use `py` or `python3` if `python` is unavailable. Pick the profile from Step 2 (`solo`, `research`, `oss`, or `team`; default `oss`). The audit reports missing files, README/AGENTS.md size problems, missing paths referenced in AGENTS.md, issue-form pitfalls, and leftover placeholders. Treat output as hints, not verdicts; explain which findings matter for this repo.
 
 ### Step 5 — Report
 Reply with four short lists, omitting any that are empty:
